@@ -50,9 +50,9 @@ fbq('init','2211055442952444');
 <link rel="apple-touch-icon" href="assets/favicon-v2-180.png">
 <meta name="theme-color" content="#2a3160">
 <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap"></noscript>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/quicksand-var.woff2" crossorigin>
+<style>@font-face{font-family:'Fraunces';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/fraunces.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Fraunces';font-style:italic;font-weight:400 500;font-display:swap;src:url(/assets/fonts/fraunces-i.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Quicksand';font-style:normal;font-weight:400 700;font-display:swap;src:url(/assets/fonts/quicksand-var.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
   :root{
     --branco:#FFFFFF;--rosa-bebe:#FFEAF1;--rosa-claro:#F4D9E4;--rosa-forte:#D94D8C;
@@ -363,6 +363,9 @@ footer{background:#121A30;color:#9AA4C0}
   .price-card .price-cta{font-size:1.12rem}
 }
 </style>
+<!-- guarda o lugar da barra do topo (black.js) pra pagina nao dar um pulo quando ela entra; some sozinho se a barra nao vier. Tirou o black.js? Tirar isto tambem. -->
+<style>body:not(:has(>.bk-bar)):not(.sem-bk)::before{content:"";display:block;height:68px;background:linear-gradient(180deg,#124532,#0B2F22)}@media(max-width:700px){body:not(:has(>.bk-bar)):not(.sem-bk)::before{height:73.5px}}@media(max-width:350px){body:not(:has(>.bk-bar)):not(.sem-bk)::before{height:83px}}</style>
+<script>addEventListener('load',function(){setTimeout(function(){if(!document.querySelector('.bk-bar'))document.body.classList.add('sem-bk')},1500)});</script>
 </head>
 <body>
 
@@ -370,13 +373,13 @@ footer{background:#121A30;color:#9AA4C0}
 <!-- DOBRA 1 : HEADLINE -->
 <section class="hero bg-blush">
   <div class="wrap hero-grid">
-    <div class="reveal">
+    <div>
       <span class="eyebrow">Guia da Pega</span>
       <h1>Pensando em desistir de amamentar? Existe um jeito de facilitar a pega do seu bebê, e a mamada fica leve <em>já na próxima vez</em>.</h1>
       <p>Um passo a passo curto, mostrado com bebê de verdade, pra ele abocanhar do jeito certo e sair satisfeito. E pra você amamentar com conforto, sem aquele aperto antes de cada mamada.</p>
       <a href="#situacoes" class="scroll-hint" style="text-decoration:none;cursor:pointer">role para entender ↓</a>
     </div>
-    <div class="hero-photo reveal"><img class="hero-img" src="assets/hero.webp" alt="Mãe amamentando o bebê no colo" fetchpriority="high" decoding="async"></div>
+    <div class="hero-photo"><img class="hero-img" src="assets/hero.webp" alt="Mãe amamentando o bebê no colo" fetchpriority="high" decoding="async"></div>
   </div>
 </section>
 
@@ -392,7 +395,7 @@ footer{background:#121A30;color:#9AA4C0}
       <p class="voice reveal">As mamadas são longas e parecem não ter fim.</p>
       <p class="voice reveal">Ele larga o peito e logo quer de novo, e você termina sem saber se ele mamou de verdade.</p>
     </div>
-    <div class="qual-card reveal" style="margin-top:30px">Se você se viu em alguma dessas cenas, respira. Não é culpa sua, nem do seu bebê, e muito menos do seu leite. Faltou alguém te mostrar o detalhe da pega, no bebê de verdade, do jeito que dá pra repetir em casa.</div>
+    <div class="qual-card reveal" style="margin-top:30px">Se você se viu aqui, respira. Não é culpa sua, nem do seu bebê, e muito menos do seu leite. Faltou alguém te mostrar o detalhe da pega, no bebê de verdade, do jeito que dá pra repetir em casa.</div>
   </div>
 </section>
 
@@ -422,7 +425,7 @@ footer{background:#121A30;color:#9AA4C0}
       <div class="auth-bio reveal">
         <p class="bio-lead">As primeiras semanas com o bebê são lindas, e é justamente quando a mãe fica mais sozinha, com mil conselhos e nenhuma orientação clara.</p>
         <p class="bio-lead">Quando o cansaço e a insegurança tomam conta, muita mãe pensa em desistir de amamentar, mesmo querendo muito continuar.</p>
-        <p>Foi por isso que a Day criou um jeito simples de facilitar a pega: pra mamada ficar confortável desde o começo, e pro bebê mamar de verdade, tirando mais leite em menos tempo e ficando satisfeito por mais tempo.</p>
+        <p>Foi por isso que a Day criou um jeito simples de facilitar a pega: pra mamada ficar confortável desde o começo, e pro bebê mamar de verdade.</p>
         
       </div>
     </div>
@@ -450,7 +453,7 @@ footer{background:#121A30;color:#9AA4C0}
     </div>
     <ul class="deliver" style="text-align:left">
       <li class="reveal"><span class="check">✓</span> Como oferecer o peito de um jeito fácil para o bebê pegar</li>
-      <li class="reveal"><span class="check">✓</span> O detalhe por fora e por dentro da boquinha que faz a pega encaixar</li><li class="reveal"><span class="check">✓</span> Como fazer ele mamar de forma efetiva, tirando mais leite em menos tempo</li>
+      <li class="reveal"><span class="check">✓</span> O detalhe por fora e por dentro da boquinha que faz a pega encaixar</li><li class="reveal"><span class="check">✓</span> Como fazer ele mamar de forma efetiva</li>
       <li class="reveal"><span class="check">✓</span> Como transformar a mamada num momento tranquilo, do jeito que você sonhou</li>
     </ul>
   </div>
@@ -489,7 +492,7 @@ footer{background:#121A30;color:#9AA4C0}
 <!-- PREÇO -->
 <section class="section bg-roxo" id="investimento">
   <div class="narrow center">
-    <h2 class="sec-title reveal">Hoje o Guia da Pega sai por apenas:</h2>
+    <h2 class="sec-title reveal">Comece hoje com o Guia da Pega</h2>
     <div class="price-card reveal" data-sec="oferta">
       <div class="price-cta">Aprenda a pega com<br>uma condição super&nbsp;especial</div>
       <div class="price-what">🎬 AULAS PRÁTICAS COM BEBÊ DE VERDADE</div>
@@ -498,12 +501,12 @@ footer{background:#121A30;color:#9AA4C0}
       <div class="priceline">à vista ou em até 12x de R$ 6,89</div>
       <a href="https://payfast.greenn.com.br/136511/offer/VpI97R?ch_id=24103&b_id_1=119667&b_offer_1=5MBzpG&b_id_2=119638&b_offer_2=zrQIbg" class="btn full btn-comprar">Quero continuar amamentando</a>
       <div class="pledge">🔒 7 dias de garantia. Não gostou, a gente devolve.</div>
-      <div class="badges"><span>✓ Acesso imediato</span><span>✓ Compra 100% segura</span><span>✓ Garantia de 7 dias</span></div>
+      <div class="badges"><span>✓ Acesso imediato</span><span>✓ Compra 100% segura</span></div>
     </div>
     <div class="howbox reveal">
       <h3 class="how-title">Como funciona</h3>
       <div class="how-steps">
-        <div class="how-step"><span class="how-n">1</span><p>Você faz a compra com acesso imediato</p></div>
+        <div class="how-step"><span class="how-n">1</span><p>Você faz a sua compra</p></div>
         <div class="how-step"><span class="how-n">2</span><p>O acesso chega no seu e-mail na hora</p></div>
         <div class="how-step"><span class="how-n">3</span><p>Você assiste e já aplica na próxima mamada</p></div>
       </div>
@@ -517,7 +520,7 @@ footer{background:#121A30;color:#9AA4C0}
     <p class="lead reveal">Posso ser sincera com você?</p>
     <p class="reveal">Você provavelmente já ouviu muita gente, já salvou vídeo, já comprou ebook, já recebeu conselho da mãe, da sogra e da amiga. Todo mundo quis ajudar, e mesmo assim a mamada continua no sufoco, sem você saber se o bebê mamou direito.</p>
     <p class="reveal">O problema não é você não ter tentado. É que ninguém te mostrou, de um jeito simples e no bebê de verdade, como a pega encaixa.</p>
-    <p class="reveal">Aqui é o contrário: em poucos minutos você vê exatamente o que fazer, e já aplica na próxima mamada. São só 30 minutos, direto ao ponto, com o passo a passo mostrado com bebê de verdade.</p>
+    <p class="reveal">Aqui é o contrário: em poucos minutos você vê exatamente o que fazer, e já aplica na próxima mamada. São só 30 minutos, direto ao ponto.</p>
     <div class="center" style="margin-top:30px"><a href="https://payfast.greenn.com.br/136511/offer/VpI97R?ch_id=24103&b_id_1=119667&b_offer_1=5MBzpG&b_id_2=119638&b_offer_2=zrQIbg" class="btn btn-comprar">Quero continuar amamentando</a></div>
   </div>
 </section>
